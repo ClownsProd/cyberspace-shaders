@@ -20,12 +20,14 @@ in vec2 texcoord;
 /* RENDERTARGETS: 0 */
 layout(location = 0) out vec4 color;
 
+#define INFO Cyberspace // [Cyberspace Shaders]
+
 // ========== SHADER OPTIONS ==========
 #define LIDAR_ENABLED // [true false] Enable LiDAR point cloud
-#define LIDAR_INTENSITY 0.9 // [0.0 0.1 0.2 0.3 0.4 0.5 0.6 0.7 0.8 0.9 1.0] Point brightness
-#define LIDAR_GRID 0.18 // [0.05 0.08 0.1 0.12 0.15 0.18 0.2 0.25 0.3 0.4 0.5] Grid size (blocks)
-#define LIDAR_DENSITY 0.5 // [0.1 0.2 0.3 0.4 0.5 0.6 0.7 0.8 0.9 1.0] Point density
-#define LIDAR_LAYERS 4 // [1 2 3 4 5 6 7 8] Depth layers (more = denser near objects)
+#define LIDAR_INTENSITY 0.6 // [0.0 0.1 0.2 0.3 0.4 0.5 0.6 0.7 0.8 0.9 1.0] Point brightness
+#define LIDAR_GRID 0.12 // [0.05 0.08 0.1 0.12 0.15 0.18 0.2 0.25 0.3 0.4 0.5] Grid size (blocks)
+#define LIDAR_DENSITY 0.3 // [0.1 0.2 0.3 0.4 0.5 0.6 0.7 0.8 0.9 1.0] Point density
+#define LIDAR_LAYERS 6 // [1 2 3 4 5 6 7 8] Depth layers (more = denser near objects)
 
 // ---- Iteration limit (raise with fade distances) ----
 #define LIDAR_MAX_ITERATIONS 200 // [100 200 300 400 500 600 750 1000 1500 2000 3000 5000 7500 10000] DDA step limit
@@ -41,8 +43,8 @@ layout(location = 0) out vec4 color;
 //#define LIDAR_SMOOTH // [true false] Gentle motion (reduces motion intensity)
 
 // ---- Drift speeds (negative reverses direction) ----
-#define LIDAR_HORIZ_SPEED 0.35 // [-10.0 -7.5 -5.0 -4.0 -3.0 -2.0 -1.5 -1.0 -0.75 -0.5 -0.35 -0.2 -0.1 0.0 0.1 0.2 0.3 0.35 0.5 0.75 1.0 1.5 2.0 3.0 4.0 5.0 7.5 10.0] Horizontal drift speed
-#define LIDAR_VERT_SPEED 0.5   // [-10.0 -7.5 -5.0 -4.0 -3.0 -2.0 -1.5 -1.0 -0.75 -0.5 -0.35 -0.2 -0.1 0.0 0.1 0.2 0.3 0.35 0.5 0.75 1.0 1.5 2.0 3.0 4.0 5.0 7.5 10.0] Vertical bob speed
+#define LIDAR_HORIZ_SPEED 0.2 // [-10.0 -7.5 -5.0 -4.0 -3.0 -2.0 -1.5 -1.0 -0.75 -0.5 -0.35 -0.2 -0.1 0.0 0.1 0.2 0.3 0.35 0.5 0.75 1.0 1.5 2.0 3.0 4.0 5.0 7.5 10.0] Horizontal drift speed
+#define LIDAR_VERT_SPEED 0.3   // [-10.0 -7.5 -5.0 -4.0 -3.0 -2.0 -1.5 -1.0 -0.75 -0.5 -0.35 -0.2 -0.1 0.0 0.1 0.2 0.3 0.35 0.5 0.75 1.0 1.5 2.0 3.0 4.0 5.0 7.5 10.0] Vertical bob speed
 
 #define VIGNETTE // [true false] Cyberpunk vignette
 #define GLITCH_INTENSITY 0.2 // Glitch amount (not exposed in UI)
